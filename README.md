@@ -4,6 +4,18 @@ Proyecto editable de supervivencia en tercera persona con cámara cenital, olead
 
 ![Combate en la primera oleada, capturado en el proyecto recuperado](docs/imagenes/combate.png)
 
+## Descargar Distrito Cero para Android
+
+**[Descargar Distrito Cero 1.0.0 para Android ARM64](build/DistritoCero-1.0.0-arm64.apk)** · 40,8 MB
+
+Abre el archivo en GitHub y pulsa **Download raw file**. Necesitas acceso a este repositorio privado. Puedes descargar la APK por separado sin clonar el proyecto ni bajar el ZIP.
+
+Requisitos del paquete `com.distritocero.supervivencia` — Android 7.0 o posterior (API 24), ARM64 (`arm64-v8a`), OpenGL ES 3.0 y orientación horizontal. El SDK de destino es 36. Solo solicita permiso de vibración.
+
+Esta compilación está firmada con una clave local de prueba. Si conservas la instalación original, Android rechazará instalarla encima por la diferencia de firma. Usa un dispositivo donde el original no esté instalado para probar esta APK. Desinstalar el original puede borrar tus récords y ajustes.
+
+Para continuar el desarrollo, consulta [AGENTS.md](AGENTS.md). Los resultados de la recuperación y los límites de las pruebas están en [Verificación](docs/VERIFICACION.md).
+
 ## Para empezar
 
 1. Descomprime el ZIP completo o clona este repositorio privado. Conserva los archivos ocultos, incluidos los `.gdignore`.
@@ -18,17 +30,6 @@ godot --version
 godot --headless --path . --import
 godot --path .
 ```
-
-## Qué APK instalar
-
-| Archivo | Identificador | Uso |
-| --- | --- | --- |
-| [Distrito Cero Prueba](build/DistritoCero-1.0.0-paralela-arm64.apk) | `com.distritocero.supervivencia.prueba` | Recomendada para tener el original y la copia en el mismo teléfono. Empieza con perfil independiente. |
-| [Distrito Cero 1.0.0](build/DistritoCero-1.0.0-arm64.apk) | `com.distritocero.supervivencia` | Compilación de referencia con el identificador original. Úsala en un dispositivo o emulador sin el original instalado. |
-
-Ambas se generaron con la plantilla de publicación de Godot y una **firma local de prueba nueva**. La clave privada del autor no se puede recuperar de la APK. Android rechazará instalar la principal sobre la original con una firma distinta. **Conserva tu instalación original**. Desinstalarla puede eliminar tus récords y ajustes. El manifiesto lleva `allowBackup=false`. La variante paralela tiene su propio almacenamiento y no migra datos.
-
-Requisitos declarados por la APK original y la principal recuperada — ARM64 (`arm64-v8a`), Android 7.0 o posterior (API 24), OpenGL ES 3.0 y orientación horizontal. El SDK de destino es 36. Solo se solicita el permiso de vibración. Los datos de firma y las comprobaciones están en [Verificación](docs/VERIFICACION.md).
 
 ## Qué se recuperó
 
@@ -131,7 +132,7 @@ Para comparar con la copia original, mantenla fuera de la raíz del proyecto. El
 
 ```bash
 python3 tools/comparar_apk.py ../DistritoCero-arm64.apk build/DistritoCero-1.0.0-arm64.apk --estricto --json build/comparacion.json
-python3 tools/verificar.py --original ../DistritoCero-arm64.apk --nueva build/DistritoCero-1.0.0-arm64.apk --paralela build/DistritoCero-1.0.0-paralela-arm64.apk --visual --capturas build/capturas --informe build/repeticion.json
+python3 tools/verificar.py --original ../DistritoCero-arm64.apk --nueva build/DistritoCero-1.0.0-arm64.apk --visual --capturas build/capturas --informe build/repeticion.json
 ```
 
 La exportación requiere las **plantillas oficiales 4.7.2** instaladas desde **Editor → Administrar plantillas de exportación**, un JDK y un SDK Android. En la recuperación se usaron OpenJDK 21, Android Build Tools 36.0.0 y Platform Tools. Configura las rutas **Java SDK Path** y **Android SDK Path** en los ajustes del editor, sección Exportación → Android. El preset `Android` usa la plantilla APK estándar, sin compilación Gradle personalizada. En el editor puedes usar **Proyecto → Exportar → Android** y seleccionar la casilla de depuración para pruebas locales.
@@ -154,7 +155,7 @@ python3 tools/compilar.py build/mi-version-paralela.apk --paralela
 unset GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD
 ```
 
-La firma de depuración también es diferente de la de los APK entregados. Si ya instalaste la variante paralela y quieres conservar sus datos, usa otro identificador para compilar con tu propia clave. Guarda esa clave de forma segura para futuras actualizaciones.
+La firma de depuración es diferente de la firma de la APK publicada. Guarda tu propia clave de desarrollo de forma segura para futuras actualizaciones.
 
 ## Para el siguiente agente
 

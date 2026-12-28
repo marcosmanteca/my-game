@@ -24,7 +24,7 @@ export_credentials.cfg
 local.properties
 google-services.json
 
-# Solo se distribuyen las dos compilaciones de referencia
+# APK de referencia publicada
 *.apk
 *.idsig
 *.aab
@@ -33,4 +33,3 @@ google-services.json
 /build/*
 !/build/.gdignore
 !/build/DistritoCero-1.0.0-arm64.apk
-!/build/DistritoCero-1.0.0-paralela-arm64.apk

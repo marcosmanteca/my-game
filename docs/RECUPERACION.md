@@ -38,7 +38,7 @@ El [registro de GDRE](verificacion/gdre.txt) conserva el recuento y la revisión
 
 Las herramientas no restituyen los archivos de trabajo del artista anteriores al GLB, los másteres de sonido antes de su compresión, los comentarios descartados al compilar, los archivos excluidos de la exportación, el historial de versiones ni la clave privada. El preset, los scripts del taller, los informes y la documentación se generaron durante la recuperación. El kit de precisión proviene de la escena compilada incluida en la APK.
 
-El juego no necesita la APK original para funcionar ni para exportarse. Puede conservarse aparte para auditoría. El APK de referencia generado por Godot y la variante de instalación paralela se incluyen en [build](../build).
+El juego no necesita la APK original para funcionar ni para exportarse. Puede conservarse aparte para auditoría. La [APK de referencia](../build/DistritoCero-1.0.0-arm64.apk) es la descarga vigente. La variante paralela se conserva como antecedente de las pruebas documentadas.
 
 ## Firma para futuras versiones
 

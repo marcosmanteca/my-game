@@ -1,5 +1,7 @@
 # Verificación de Distrito Cero 1.0.0
 
+La rama principal ofrece una única APK, la [compilación principal](../build/DistritoCero-1.0.0-arm64.apk). Las referencias a la variante paralela documentan pruebas históricas de la recuperación.
+
 ## Resultado
 
 La compilación principal conserva **las 113 entradas de `assets/` y las 197 entradas ajenas a la firma** de la APK de referencia. Se compararon el tamaño y el SHA-256 de cada archivo descomprimido. También se confirmó su igualdad leyendo los bytes. Las dos APK tienen 200 entradas en el mismo orden y miden 40 781 127 bytes cada una. Los archivos APK completos tienen hashes diferentes.
