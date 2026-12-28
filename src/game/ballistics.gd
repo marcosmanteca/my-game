@@ -138,7 +138,7 @@ static func explotar(g, p: Vector2, r: float, dmg: float, id: int, propio: int =
 		if d < r + z.r and g.barrio.visible(p, z.p):
 			impacto(g, z, dmg * (1 - minf(d / r, 1.0) * 0.62), id)
 	if p.distance_to(g.pos) < r * 0.7 and g.barrio.visible(p, g.pos):
-		g.herir(propio, "Explosion", p)
+		g.herir(propio, "Explosión", p)
 
 static func proyectil(g, p: Vector2, destino: Vector2, tipo: int, duracion: float, valor: float):
 	g.proyectiles.append({"a": p, "b": destino, "tipo": tipo, "t": duracion, "d": duracion, "v": valor})
@@ -177,7 +177,7 @@ static func actualizar(g, dt: float):
 		if s.tick <= 0:
 			s.tick = 0.33
 			if g.pos.distance_to(s.p) < s.r and g.barrio.visible(s.p, g.pos):
-				g.herir(8 if s.tipo == 0 else 6, "Acid" if s.tipo == 0 else "Fire", s.p)
+				g.herir(8 if s.tipo == 0 else 6, "Ácido" if s.tipo == 0 else "Incendio", s.p)
 			if s.tipo == 1:
 				for z in g.enemigos:
 					if z.hp > 0 and z.p.distance_to(s.p) < s.r + z.r and g.barrio.visible(s.p, z.p): impacto(g, z, 39, EXPLOSIVO, true)

@@ -36,7 +36,7 @@
         ]
       },
       "interface": {
-        "checks": 97,
+        "checks": 99,
         "failures": [],
         "screens": [
           "01-menu",
@@ -62,27 +62,27 @@
           "21-left-handed-grenade"
         ],
         "sha256_png": {
-          "01-menu": "e76315e4e71a3d1f985ca7b83c24b537a57e6e13eea4d90eb2b95548185e2f35",
-          "02-settings": "8ac9786abf7bf14aad03cecd8d658fb2e5876df001093151a5e1b5e23e0891f9",
-          "03-guide": "c3d8549310425c2714336e92a4281c7279cc9b36c703f5e06dd796d170dbf620",
-          "04-guide-1": "5f893e53a829c973bd10202a33a797b4b521daafee733bb38418b04508c635a8",
-          "05-guide-2": "a6777defc2ba9697e65c5db70a434c8b2cba21caa2c890ae4232bd0d9cb3e06f",
-          "06-guide-3": "4ae28a93fa2e4b3f55d97b2d1fdf57a0d64e735dbd87f1c9363a7c4054aa55c2",
-          "07-records": "4e47cdb37d35538667a51caa888b7eb4ab8785cc657025c365fe05457b91fbd0",
-          "08-combat": "935b6a953a13f1e1dcdf1e4e4cf72549f58551ed410deec2ecbe10434f588379",
-          "09-map": "3aa8eee084ab4b2471d4812e8f13a6a162156b188320f80c76eb7107bd3811bc",
-          "10-pause": "e71d1ab86590a91a2fb0c124ac0953f7ff31dfd6fb867304e58138703fb7fa26",
-          "11-confirm": "3177c92eb749eb52b4b584f8f6922f03c9ddb3594ac599660cf3b32f5d5de6db",
-          "12-upgrades": "ed843e6a75a867d64c6c67cd5e7f03291229f230286fcb70a8a901ca2c7217b1",
-          "13-results": "bf357ff593912929779767f76284c7a8ccee504f128ec59a63e4fbc738e0593b",
-          "14-quit": "f7f0b89833f0663edcb972e4857502804d2a987e94ae1ab2b10e6769ee97a0b5",
-          "15-wave-05": "cc3e18ea3eca5ccc492820419edd623a1333063c5d591a8e3072913e88bae830",
-          "16-wave-10": "146d93bc60b6f405b1fa6ba76918dd7f347e82ecca84a0f0ed2214f2c9a2acec",
-          "17-wave-15": "0965c3e97e1acec28415bb57841d0e0762a2377360e95774b3df6781a089ceb2",
-          "18-wave-06": "e8278550501070e30d2d20397db2ab64a20af6375d4842b1f32a0167084b4e28",
-          "19-wave-09": "30676b3321b8d5777ff38ea56884d3e16411679b8bb51a03827a14f5b0cbb1e7",
-          "20-wave-12": "5d9bc11db5393f909856bde30198a078745770d718e2c78ede97323f710c36d0",
-          "21-left-handed-grenade": "cb54945102b62f8e8aec45e089f12b986559400852f7118277f4b6cb73616448"
+          "01-menu": "b484581d142b2ce5883ac3da65a8dc98e0efc49bb059915b68416b2ce9bb379a",
+          "02-settings": "73e9c5ea23de462ce66d6f1914302726aaf7c88e2762a3ef17b6e0a3355e73a8",
+          "03-guide": "f1e990b047d4185a20245e7bd70636697440b55f24daf40c3421abeb497e1ecd",
+          "04-guide-1": "82582be6195bd871868f695b448e76a0b0f7d3d7492c9a4be9027e6568752140",
+          "05-guide-2": "b814c5b2f8929d45fc4066013bc6008046ae5f3fa65621659936ff1ef040ba19",
+          "06-guide-3": "7fa2f2b5acaa97cb3fe7bf636d4956928643831f9874beaa1bceec9aa06d14a5",
+          "07-records": "1cde4245aa0d3e7c2c706708b30bf07d74a1ec47898abccbecf9739670251466",
+          "08-combat": "41a145b6f1732cc9555481867388435db4a57c41976089faa0500fcb82cc62da",
+          "09-map": "8554ed7a8df1a0055fac8b51d19b8d61cc5cb4e2bb39e3ab5d5da70c1f6c132c",
+          "10-pause": "7264cb8c76faf036a3d12906c1a3a8e09b28273e327107845ed76453d77c9d3c",
+          "11-confirm": "7b9dde4eadb51905c9a42ffc403ad4f1b298d32d0e2e3006b2c17f19e77339ec",
+          "12-upgrades": "f7c7018ad2789ada941fb660017ea35d4e02e211a0bc05ad383ae9fb206506c0",
+          "13-results": "afe346e4fdf883a7507be9bb7122521f32fb9813689ac648ca004ca4de657b97",
+          "14-quit": "edf9e458735f58f4b4b4f5563b39d600be4a77e9db8c7e1596485158cdf5235c",
+          "15-wave-05": "9c41c3ce126da2c56bd03df6e7fd98f5f376424668bbd68c89bfc51b019f28dd",
+          "16-wave-10": "5c4d20ad67eed5b290b625a7ebb8668b895f2c106985384a7e36aa1a880b3799",
+          "17-wave-15": "6c3dce00befe89d67805134f6e88d24ea63c5796303e348d40acec7f63e99036",
+          "18-wave-06": "919211e5d60453531fa1c6bfab6ea46665849d6e7ecb0bad989b18d54965078f",
+          "19-wave-09": "f8a32fad847c854f54ecfe2de1c5791df8dc65eb59a13a683e7c2b7d740b6bb1",
+          "20-wave-12": "56b95c899d620fd4fc7eb6107d4b5605e5a6a56083a32a61c846dc8e7a6373cd",
+          "21-left-handed-grenade": "1325256c940c54a6adeb1a1402350969cf49fc949a0ab6e40202777cf6086e49"
         }
       }
     },
@@ -121,7 +121,7 @@
         ]
       },
       "interface": {
-        "checks": 97,
+        "checks": 99,
         "failures": [],
         "screens": [
           "01-menu",
@@ -147,27 +147,27 @@
           "21-left-handed-grenade"
         ],
         "sha256_png": {
-          "01-menu": "e76315e4e71a3d1f985ca7b83c24b537a57e6e13eea4d90eb2b95548185e2f35",
-          "02-settings": "8ac9786abf7bf14aad03cecd8d658fb2e5876df001093151a5e1b5e23e0891f9",
-          "03-guide": "c3d8549310425c2714336e92a4281c7279cc9b36c703f5e06dd796d170dbf620",
-          "04-guide-1": "5f893e53a829c973bd10202a33a797b4b521daafee733bb38418b04508c635a8",
-          "05-guide-2": "a6777defc2ba9697e65c5db70a434c8b2cba21caa2c890ae4232bd0d9cb3e06f",
-          "06-guide-3": "4ae28a93fa2e4b3f55d97b2d1fdf57a0d64e735dbd87f1c9363a7c4054aa55c2",
-          "07-records": "4e47cdb37d35538667a51caa888b7eb4ab8785cc657025c365fe05457b91fbd0",
-          "08-combat": "935b6a953a13f1e1dcdf1e4e4cf72549f58551ed410deec2ecbe10434f588379",
-          "09-map": "3aa8eee084ab4b2471d4812e8f13a6a162156b188320f80c76eb7107bd3811bc",
-          "10-pause": "e71d1ab86590a91a2fb0c124ac0953f7ff31dfd6fb867304e58138703fb7fa26",
-          "11-confirm": "3177c92eb749eb52b4b584f8f6922f03c9ddb3594ac599660cf3b32f5d5de6db",
-          "12-upgrades": "ed843e6a75a867d64c6c67cd5e7f03291229f230286fcb70a8a901ca2c7217b1",
-          "13-results": "bf357ff593912929779767f76284c7a8ccee504f128ec59a63e4fbc738e0593b",
-          "14-quit": "f7f0b89833f0663edcb972e4857502804d2a987e94ae1ab2b10e6769ee97a0b5",
-          "15-wave-05": "cc3e18ea3eca5ccc492820419edd623a1333063c5d591a8e3072913e88bae830",
-          "16-wave-10": "146d93bc60b6f405b1fa6ba76918dd7f347e82ecca84a0f0ed2214f2c9a2acec",
-          "17-wave-15": "0965c3e97e1acec28415bb57841d0e0762a2377360e95774b3df6781a089ceb2",
-          "18-wave-06": "e8278550501070e30d2d20397db2ab64a20af6375d4842b1f32a0167084b4e28",
-          "19-wave-09": "30676b3321b8d5777ff38ea56884d3e16411679b8bb51a03827a14f5b0cbb1e7",
-          "20-wave-12": "5d9bc11db5393f909856bde30198a078745770d718e2c78ede97323f710c36d0",
-          "21-left-handed-grenade": "cb54945102b62f8e8aec45e089f12b986559400852f7118277f4b6cb73616448"
+          "01-menu": "b484581d142b2ce5883ac3da65a8dc98e0efc49bb059915b68416b2ce9bb379a",
+          "02-settings": "73e9c5ea23de462ce66d6f1914302726aaf7c88e2762a3ef17b6e0a3355e73a8",
+          "03-guide": "f1e990b047d4185a20245e7bd70636697440b55f24daf40c3421abeb497e1ecd",
+          "04-guide-1": "82582be6195bd871868f695b448e76a0b0f7d3d7492c9a4be9027e6568752140",
+          "05-guide-2": "b814c5b2f8929d45fc4066013bc6008046ae5f3fa65621659936ff1ef040ba19",
+          "06-guide-3": "7fa2f2b5acaa97cb3fe7bf636d4956928643831f9874beaa1bceec9aa06d14a5",
+          "07-records": "1cde4245aa0d3e7c2c706708b30bf07d74a1ec47898abccbecf9739670251466",
+          "08-combat": "41a145b6f1732cc9555481867388435db4a57c41976089faa0500fcb82cc62da",
+          "09-map": "8554ed7a8df1a0055fac8b51d19b8d61cc5cb4e2bb39e3ab5d5da70c1f6c132c",
+          "10-pause": "7264cb8c76faf036a3d12906c1a3a8e09b28273e327107845ed76453d77c9d3c",
+          "11-confirm": "7b9dde4eadb51905c9a42ffc403ad4f1b298d32d0e2e3006b2c17f19e77339ec",
+          "12-upgrades": "f7c7018ad2789ada941fb660017ea35d4e02e211a0bc05ad383ae9fb206506c0",
+          "13-results": "afe346e4fdf883a7507be9bb7122521f32fb9813689ac648ca004ca4de657b97",
+          "14-quit": "edf9e458735f58f4b4b4f5563b39d600be4a77e9db8c7e1596485158cdf5235c",
+          "15-wave-05": "9c41c3ce126da2c56bd03df6e7fd98f5f376424668bbd68c89bfc51b019f28dd",
+          "16-wave-10": "5c4d20ad67eed5b290b625a7ebb8668b895f2c106985384a7e36aa1a880b3799",
+          "17-wave-15": "6c3dce00befe89d67805134f6e88d24ea63c5796303e348d40acec7f63e99036",
+          "18-wave-06": "919211e5d60453531fa1c6bfab6ea46665849d6e7ecb0bad989b18d54965078f",
+          "19-wave-09": "f8a32fad847c854f54ecfe2de1c5791df8dc65eb59a13a683e7c2b7d740b6bb1",
+          "20-wave-12": "56b95c899d620fd4fc7eb6107d4b5605e5a6a56083a32a61c846dc8e7a6373cd",
+          "21-left-handed-grenade": "1325256c940c54a6adeb1a1402350969cf49fc949a0ab6e40202777cf6086e49"
         }
       }
     }

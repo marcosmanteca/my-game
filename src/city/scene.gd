@@ -88,8 +88,6 @@ func preparar(barrio):
 		obj.position = Vector3(pr.x, 0.012, pr.z)
 		obj.rotation_degrees.y = pr.yaw
 
-	preload("res://src/city/signage.gd").add_to(estaticos)
-
 	var sombra = PlaneMesh.new()
 	sombra.size = Vector2(1, 1)
 	var grad = Gradient.new()

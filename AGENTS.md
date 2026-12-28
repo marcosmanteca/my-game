@@ -1,12 +1,12 @@
-# AGENTS.md · District Zero
+# AGENTS.md · Distrito Cero
 
 ## Project
 
-District Zero is an offline, top-down survival game with waves of infected enemies and twin-stick touch controls. It uses Godot 4.7.2 stable, GDScript, and GL Compatibility.
+Distrito Cero is an offline, top-down survival game with waves of infected enemies and twin-stick touch controls. It uses Godot 4.7.2 stable, GDScript, and GL Compatibility.
 
 ## Language
 
-Write menus, HUD labels, prompts, notices, build tool output, documentation, and new file and folder names in English. Check artwork for baked-in lettering and inspect representative gameplay screens after text changes. Keep package IDs, engine resource UIDs, and legacy save identifiers compatible where required.
+Write player-facing menus, HUD labels, prompts, messages, and world signage in Spanish. Use English for new file and folder names, code identifiers, comments, build tool output, command options, and developer documentation. Check artwork for baked-in lettering and inspect representative gameplay screens after text changes. Keep package IDs, engine resource UIDs, and legacy save identifiers compatible where required.
 
 ## Where to work
 
@@ -19,4 +19,4 @@ Write menus, HUD labels, prompts, notices, build tool output, documentation, and
 
 Import with `godot --headless --path . --import` and start the game from the editor with F5. Run `python3 tools/verify.py` for logic tests and add `--visual` to exercise the interface. Check the release assets with `--apk`. For an independent debug install, use `python3 tools/build_apk.py build/local-test.apk --debug --side-by-side`.
 
-The only player download on `main` is `build/DistrictZero-1.0.1-arm64.apk`. The download page should list the game version, APK size, Android 7.0 or later, and ARM64 support. Hosting outside the private repository requires an approved distribution location. The application ID is `com.distritocero.supervivencia`. Verify the ID, version, signing certificate, and checksum before replacing the download. Update `README.md` and `docs/verification/sha256-apk.txt` with the build. Follow the [README](README.md) for SDK requirements and Android device testing.
+The only player download on `main` is `build/DistrictZero-1.0.2-arm64.apk`. The download page should list the game version, APK size, Android 7.0 or later, and ARM64 support. Hosting outside the private repository requires an approved distribution location. The application ID is `com.distritocero.supervivencia`. Verify the ID, version, signing certificate, and checksum before replacing the download. Update `README.md` and `docs/verification/sha256-apk.txt` with the build. Follow the [README](README.md) for SDK requirements and Android device testing.

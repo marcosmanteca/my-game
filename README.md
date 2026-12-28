@@ -1,19 +1,19 @@
-# District Zero · 1.0.1
+# Distrito Cero · 1.0.2
 
-District Zero is an offline survival game for Android. Fight waves of infected enemies in a quarantined city, collect weapons and supplies, and choose upgrades to survive longer. Version 1.0.1 presents the game in English, including its menus, field guide, combat messages, and in-game signs.
+Distrito Cero is an offline survival game for Android. Fight waves of infected enemies in a quarantined city, collect weapons and supplies, and choose upgrades to survive longer. Menus, the field guide, combat messages, and in-game signs are in Spanish. Repository paths, development tooling, and documentation are in English.
 
-[Download the Android APK](build/DistrictZero-1.0.1-arm64.apk) · Android 7.0 or later · ARM64 · OpenGL ES 3.0
+[Download the Android APK](build/DistrictZero-1.0.2-arm64.apk) · Android 7.0 or later · ARM64 · OpenGL ES 3.0
 
 Open the APK on GitHub and select **Download raw file**. The download requires access to this private repository. The app ID remains `com.distritocero.supervivencia`. Android requires a matching signing certificate to update an installed copy. Back up your records before removing any installation.
 
-![District Zero during the first wave](docs/images/combat.png)
+![Distrito Cero during the first wave](docs/images/combat.png)
 
 ## Open the project
 
 1. Install Godot 4.7.2 stable with GDScript support.
 2. Import `project.godot` in the project manager and let the editor import the assets.
-3. Press **F5**, then choose **Play**. On desktop, move with WASD or the arrow keys, aim with the mouse, fire with left click, reload with **R**, and dodge with **Space**. On Android, drag the movement and aim sticks. Settings can swap the sticks for left-handed play.
-4. Open **Field Guide** for the full control list, weapons, infected types, and survival tips.
+3. Press **F5**, then choose **Jugar**. On desktop, move with WASD or the arrow keys, aim with the mouse, fire with left click, reload with **R**, and dodge with **Space**. On Android, drag the movement and aim sticks. Settings can swap the sticks for left-handed play.
+4. Open **Guía** for the full control list, weapons, infected types, and survival tips.
 
 ## Architecture
 
@@ -22,13 +22,13 @@ Open the APK on GitHub and select **Download raw file**. The download requires a
 | `main.tscn`, `src/main.gd` | Startup, menus, pause and focus changes, and construction of the runtime city and interface |
 | `src/game/` | Run state, waves, weapons, enemy behavior, collisions, audio, and local profiles |
 | `src/ui/` | HUD, field guide, tactical map, touch and desktop input, and panel drawing |
-| `src/city/` | 3D city, English wayfinding signs, actor rendering, and camera |
+| `src/city/` | 3D city, actor rendering, and camera |
 | `assets/world/map.json` | 121 static objects and their collision layout |
 | `assets/models/kit.glb` | Editable mesh kit. The import script keeps the reference meshes until the kit or its import settings change |
 | `workshop/City.tscn` | Editable map view with the `Overview` camera |
 | `test/`, `tools/` | Deterministic gameplay tests, graphical tests, map tools, and Android export |
 
-The game uses GL Compatibility and a 1280 × 720 reference viewport. It saves records and settings locally in `user://profile.json` and can read the previous profile when upgrading. Keep existing gameplay state values and save keys compatible when moving or renaming code. Future user-facing content, file and directory names, command options, and documentation should be in English. See [AGENTS.md](AGENTS.md).
+The game uses GL Compatibility and a 1280 × 720 reference viewport. It saves records and settings locally in `user://profile.json` and can read the previous profile when upgrading. Keep existing gameplay state values and save keys compatible when moving or renaming code. Write player-facing content in Spanish. Use English for new file and directory names, code identifiers, command options, and developer documentation. See [AGENTS.md](AGENTS.md).
 
 ## Edit the map
 
@@ -39,14 +39,14 @@ godot --headless --path . --script tools/city.gd -- extract
 godot --headless --path . --script tools/city.gd -- create --replace
 ```
 
-The second command regenerates the workshop from the playable map. Use `--replace` with `extract` when you intend to overwrite the previous proposal. Sign locations are defined in `src/city/signage.gd`.
+The second command regenerates the workshop from the playable map. Use `--replace` with `extract` when you intend to overwrite the previous proposal.
 
 ## Verify a build
 
 ```bash
 godot --headless --path . --import
 python3 tools/verify.py
-python3 tools/verify.py --apk build/DistrictZero-1.0.1-arm64.apk --visual --captures build/screenshots --report build/test-report.json
+python3 tools/verify.py --apk build/DistrictZero-1.0.2-arm64.apk --visual --captures build/screenshots --report build/test-report.json
 sha256sum -c docs/verification/sha256-apk.txt
 ```
 

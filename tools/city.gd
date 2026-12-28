@@ -85,13 +85,6 @@ func create_escena() -> String:
 			nodo.set_meta("index", id)
 			piezas.add_child(nodo)
 		nodo.owner = ciudad
-	var signage: Node3D = mundo.estaticos.get_node("EnglishSigns").duplicate()
-	ciudad.add_child(signage)
-	signage.owner = ciudad
-	for plate in signage.get_children():
-		plate.owner = ciudad
-		for label in plate.get_children():
-			label.owner = ciudad
 	var cam := Camera3D.new()
 	cam.name = "Overview"
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL

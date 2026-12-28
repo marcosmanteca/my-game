@@ -32,4 +32,4 @@ google-services.json
 *.zip
 /build/*
 !/build/.gdignore
-!/build/DistrictZero-1.0.1-arm64.apk
+!/build/DistrictZero-1.0.2-arm64.apk

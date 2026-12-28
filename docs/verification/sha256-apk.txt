@@ -1,1 +1,1 @@
-ed85a0693ef52888fc318381d64fad9f72cebb0a29f498c9b8bec91e5a4e64c6  build/DistrictZero-1.0.1-arm64.apk
+aa83d1347cdf8079933cbb289c6879844a741c16e93a0690c5dc10ee507ba0e2  build/DistrictZero-1.0.2-arm64.apk

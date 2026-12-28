@@ -90,6 +90,10 @@ func probar():
 	m.t = 1.25
 	m.tiempo_panel = 1.25
 	await foto("inicio", "01-menu")
+	comprobar(ProjectSettings.get_setting("application/config/name") == "Distrito Cero",
+		"Spanish game title")
+	comprobar(m.G.C.ARMAS[0][0] == "Pistola" and m.G.C.EVENTOS[1] == "Apagón",
+		"Spanish weapon and event labels")
 	comprobar(m.sfx.muestras.size() == 15 and not m.sfx.muestras.values().has(null), "Sound effects loaded")
 	comprobar(m.sfx.voces.size() == 14 and m.sfx.ambiente.stream.loop, "Audio voices and ambience loop")
 	tocar("opciones")

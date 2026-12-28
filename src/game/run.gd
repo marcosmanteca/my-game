@@ -124,12 +124,12 @@ func empezar_ola(n: int):
 	jefe = null
 	if n % 5 == 0:
 		jefe = H.crear(self, 8 + (int(n / 5) - 1) % 3)
-		titulo("WAVE %02d" % n, C.ENEMIGOS[jefe.tipo][0].to_upper(), 2.5)
+		titulo("OLEADA %02d" % n, C.ENEMIGOS[jefe.tipo][0].to_upper(), 2.5)
 		suena("rugido", -6, 0.84)
 	else:
-		var rotulo = "QUARANTINE ZONE" if n == 1 else ("%d INFECTED" % C.cupo(n))
+		var rotulo = "ZONA DE CUARENTENA" if n == 1 else ("%d INFECTADOS" % C.cupo(n))
 		if evento > 0: rotulo = C.EVENTOS[evento].to_upper()
-		titulo("WAVE %02d" % n, rotulo, 2.0)
+		titulo("OLEADA %02d" % n, rotulo, 2.0)
 		if n > 1: suena("grunido", -9, 0.81)
 	if n > 1:
 		for i in range(5): reponer()
@@ -229,7 +229,7 @@ func siguiente(dt: float, move: Vector2, aim: Vector2, fire: bool):
 		refuerzo_entregado = true
 		var lugar = barrio.cerca_libre((pos + Vector2.RIGHT.rotated(rng.randf_range(0, TAU)) * 14).clamp(Vector2(-34, -34), Vector2(34, 34)), 1.0)
 		soltar(lugar, 8, 0)
-		informar("SUPPLIES  •  Follow the amber marker", 3.0)
+		informar("SUMINISTROS  •  Sigue la señal ámbar", 3.0)
 	H.actualizar(self, dt)
 	if fase == "fin": return
 	if salieron >= cupo and enemigos.is_empty() and reloj_ola >= C.DURACION - 1e-06:
@@ -246,7 +246,7 @@ func completar():
 	suena("botin", -4, 1.35)
 	pausa = C.DESCANSO
 	fase = "respiro"
-	titulo("AREA CLEAR", "+%d POINTS" % (100 * ronda), 1.9)
+	titulo("ZONA DESPEJADA", "+%d PUNTOS" % (100 * ronda), 1.9)
 	if ronda % 5 == 3 or ronda % 5 == 0:
 		fase = "mejora"
 		opciones.clear()
@@ -312,7 +312,7 @@ func registrar(z: Dictionary, idarma: int):
 	if rng.randf() < 0.18: suena("grito", -15, rng.randf_range(0.62, 1.15))
 	if z.tipo >= 8:
 		soltar(z.p, 8, 0)
-		informar("BOSS DEFEATED  +%d" % valor)
+		informar("JEFE ELIMINADO  +%d" % valor)
 	elif botines.size() < 72 and rng.randf() < 0.115:
 		var t = rng.randf()
 		soltar(z.p, 1 if t < 0.69 else (3 if t < 0.85 else 5), 0 if t < 0.85 else rng.randi_range(0, 2))
@@ -341,7 +341,7 @@ func recargar():
 	if arma != 0 and municion[a[2]] <= 0:
 		if cartuchos[arma] == 0:
 			cambiar_a(2)
-			informar("OUT OF AMMO  •  Backup pistol")
+			informar("SIN RESERVA  •  Pistola de emergencia")
 		return
 	recarga_total = a[5] / (1 + 0.25 * mejoras[0])
 	recarga = recarga_total
@@ -367,7 +367,7 @@ func cambiar_bomba():
 func lanzar(destino: Vector2):
 	if retardo_bomba > 0: return
 	if nadas[tipo_granada] <= 0:
-		informar("OUT OF EXPLOSIVES")
+		informar("SIN EXPLOSIVOS")
 		return
 	nadas[tipo_granada] -= 1
 	retardo_bomba = 0.62
@@ -489,7 +489,7 @@ func recoger_arma():
 		var calibre = C.ARMAS[id][2]
 		var extra = it.mag if it.mag >= 0 else C.ARMAS[id][1]
 		if extra == 0 or municion[calibre] >= C.TOPE[calibre]:
-			informar("WEAPON EMPTY" if extra == 0 else "RESERVE FULL")
+			informar("ARMA VACÍA" if extra == 0 else "RESERVA LLENA")
 			return
 		municion[calibre] = mini(C.TOPE[calibre], municion[calibre] + extra)
 		botines.erase(it)

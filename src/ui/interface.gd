@@ -1,5 +1,6 @@
 extends "res://src/ui/hud.gd"
 const PORTADA = preload("res://assets/ui/cover.png")
+const TITLE = preload("res://assets/ui/title.png")
 const VELO = preload("res://assets/ui/gradient.png")
 const VINETA = preload("res://assets/ui/vignette.png")
 var area_mapa = Rect2()
@@ -34,7 +35,7 @@ func _draw():
 		"confirmar", "cerrar": confirmar()
 	ctrl.botones = botones
 	if m.error_guardado:
-		texto("Could not save on this device", w * 0.5, h - 23, 19, ROJO, BOLD, 1)
+		texto("No se pudo guardar en el dispositivo", w * 0.5, h - 23, 19, ROJO, BOLD, 1)
 
 func portada():
 	var dim = PORTADA.get_size()
@@ -60,9 +61,8 @@ func inicio():
 	var record = m.perfil.record
 	var top = y + 81
 	franjas(left, top, 3, 14, 7, NARANJA, 3)
-	texto("SURVIVAL   /   QUARANTINE ZONE", left + 46, top + 6, 19, Color("d4ddd7"), BOLD, 0, an - 50)
-	texto("DISTRICT", left, y + 173, roundi(116 * a), BLANCO, BLACK, 0, an)
-	texto("ZERO", left, y + 290, roundi(155 * a), NARANJA, BLACK, 0, an)
+	texto("SUPERVIVENCIA   /   ZONA DE CUARENTENA", left + 46, top + 6, 19, Color("d4ddd7"), BOLD, 0, an - 50)
+	draw_texture_rect(TITLE, Rect2(left, y + 119, an, 248 * a), false)
 	var by = y + 414
 	var boton_jugar = Rect2(left, by, an, 76)
 	click("jugar", boton_jugar)
@@ -70,30 +70,30 @@ func inicio():
 	recorte(boton_jugar, naranja, Color.TRANSPARENT, 14)
 	caja(left + 3, by + 4, 2, 52, Color(1, 0.91, 0.72, 0.69))
 	icono("jugar", Vector2(left + 39, by + 38), 29, TINTA)
-	texto("PLAY", left + 74, by + 36, 39, TINTA, BLACK)
+	texto("JUGAR", left + 74, by + 36, 39, TINTA, BLACK)
 	franjas(left + an - 91, by + 18, 5, 39, 7, Color(0.14, 0.094, 0.069, 0.41), 5)
 	var gap = 10
 	var bx = left
-	for datos in [["cifras", "RECORDS", 0.35], ["guia", "GUIDE", 0.27], ["opciones", "SETTINGS", 0.38]]:
+	for datos in [["cifras", "RÉCORDS", 0.35], ["guia", "GUÍA", 0.27], ["opciones", "AJUSTES", 0.38]]:
 		var width = (an - gap * 2) * datos[2]
 		boton(Rect2(bx, by + 92, width, 59), datos[1], datos[0], 0, datos[0], 21)
 		bx += width + gap
 	var rack = Rect2(w - iz - 226, arriba + 30, 192, 60)
 	recorte(rack, Color(0.026, 0.06, 0.073, 0.87), Color(0.64, 0.73, 0.75, 0.34), 9)
 	icono("trofeo", rack.position + Vector2(31, 30), 29, AMBAR)
-	texto("HIGH SCORE", rack.position.x + 59, rack.position.y + 15, 14, GRIS, BOLD)
+	texto("MEJOR MARCA", rack.position.x + 59, rack.position.y + 15, 14, GRIS, BOLD)
 	texto(C.miles(record.puntos) + " PTS", rack.position.x + 59, rack.position.y + 38, 26, BLANCO, BLACK, 0, 126)
 	var pie = h - maxf(39, arriba + 20)
 	linea(left, pie - 17, left + an, pie - 17, Color(0.77, 0.85, 0.85, 0.29))
 	draw_circle(Vector2(left + 5, pie + 4), 4, MENTA)
-	texto("OFFLINE", left + 20, pie + 3, 16, Color("b1c2c2"), BOLD)
+	texto("SIN CONEXIÓN", left + 20, pie + 3, 16, Color("b1c2c2"), BOLD)
 	texto("V. " + str(ProjectSettings.get_setting("application/config/version")), left + an, pie + 3, 16, GRIS, BOLD, 2)
 
 func carga():
 	caja(0, 0, w, h, Color(0.02, 0.04, 0.05, 0.47))
 	var left = maxf(w * 0.064, iz + 30)
-	texto("DEPLOYING", left, h * 0.68, 46, BLANCO, BLACK)
-	texto("QUARANTINE ZONE", left, h * 0.68 + 42, 22, GRIS, BOLD)
+	texto("DESPLEGANDO", left, h * 0.68, 46, BLANCO, BLACK)
+	texto("ZONA DE CUARENTENA", left, h * 0.68 + 42, 22, GRIS, BOLD)
 	franjas(left, h * 0.68 + 83, 23, 9, 10, NARANJA)
 
 func pagina_base(tit: String, s: String) -> Rect2:
@@ -103,7 +103,7 @@ func pagina_base(tit: String, s: String) -> Rect2:
 	franjas(x, y + 47, 3, 15, 7, NARANJA, 3)
 	texto(s, x + 49, y + 53, 19, GRIS, BOLD)
 	texto(tit, x, y + 103, 60, BLANCO, BLACK)
-	if m.panel != "fin": boton(Rect2(x + an - 149, y + 51, 149, 59), "BACK", "volver", 0, "atras", 23)
+	if m.panel != "fin": boton(Rect2(x + an - 149, y + 51, 149, 59), "VOLVER", "volver", 0, "atras", 23)
 	linea(x, y + 148, x + an, y + 148, LINEA)
 	return Rect2(x, y + 172, an, 464)
 
@@ -113,35 +113,35 @@ func menu_pausa():
 	var a = 458.0
 	recorte(Rect2(x - a * 0.5 - 44, y - 277, a + 88, 554), Color(0.038, 0.081, 0.099, 0.96), LINEA, 19)
 	caja(x - 39, y - 277, 78, 4, NARANJA)
-	texto("WAVE %02d    /    %s" % [g.ronda, C.reloj(g.tiempo)], x, y - 222, 23, AMBAR, BOLD, 1)
-	texto("PAUSED", x, y - 156, 76, BLANCO, BLACK, 1)
-	boton(Rect2(x - a * 0.5, y - 82, a, 71), "RESUME", "reanudar", 1, "jugar", 29)
+	texto("OLEADA %02d    /    %s" % [g.ronda, C.reloj(g.tiempo)], x, y - 222, 23, AMBAR, BOLD, 1)
+	texto("EN PAUSA", x, y - 156, 76, BLANCO, BLACK, 1)
+	boton(Rect2(x - a * 0.5, y - 82, a, 71), "CONTINUAR", "reanudar", 1, "jugar", 29)
 	var ancho = (a - 20) / 3.0
 	for i in range(3):
 		var id = ["mapa", "guia", "opciones"][i]
-		boton(Rect2(x - a * 0.5 + (ancho + 10) * i, y + 5, ancho, 64), ["MAP", "GUIDE", "SETTINGS"][i], id, 0, id, 21)
-	boton(Rect2(x - a * 0.5, y + 84, a, 63), "END RUN", "confirmar", 0, "equis", 23)
-	texto("%s PTS      /      %d KILLS" % [C.miles(g.puntos), g.bajas], x, y + 207, 25, GRIS, BOLD, 1)
+		boton(Rect2(x - a * 0.5 + (ancho + 10) * i, y + 5, ancho, 64), ["MAPA", "GUÍA", "AJUSTES"][i], id, 0, id, 21)
+	boton(Rect2(x - a * 0.5, y + 84, a, 63), "TERMINAR PARTIDA", "confirmar", 0, "equis", 23)
+	texto("%s PTS      /      %d BAJAS" % [C.miles(g.puntos), g.bajas], x, y + 207, 25, GRIS, BOLD, 1)
 
 func confirmar():
 	var x = w * 0.5
 	var y = h * 0.5
 	var salir = m.panel == "cerrar"
 	recorte(Rect2(x - 328, y - 157, 656, 314), FONDO, LINEA, 16)
-	texto("QUIT THE GAME?" if salir else "END THIS RUN?", x, y - 88, 43, BLANCO, BLACK, 1)
-	texto("Your records are saved on this device." if salir else "Your score is saved. Upgrades reset when the run ends.", x, y - 17, 24, GRIS, NORMAL, 1, 600)
-	boton(Rect2(x - 278, y + 45, 265, 68), "CANCEL", "volver", 0, "", 25)
-	boton(Rect2(x + 13, y + 45, 265, 68), "QUIT" if salir else "END RUN", "cerrar" if salir else "retirarse", 2, "", 25)
+	texto("¿CERRAR EL JUEGO?" if salir else "¿TERMINAR LA PARTIDA?", x, y - 88, 43, BLANCO, BLACK, 1)
+	texto("Tus récords se guardan en este dispositivo." if salir else "Se guardará tu marca y perderás las mejoras de esta partida.", x, y - 17, 24, GRIS, NORMAL, 1, 600)
+	boton(Rect2(x - 278, y + 45, 265, 68), "CANCELAR", "volver", 0, "", 25)
+	boton(Rect2(x + 13, y + 45, 265, 68), "SALIR" if salir else "TERMINAR", "cerrar" if salir else "retirarse", 2, "", 25)
 
 func opciones():
-	var r = pagina_base("SETTINGS", "DISTRICT ZERO   /   CONFIGURATION")
+	var r = pagina_base("AJUSTES", "DISTRITO CERO   /   CONFIGURACIÓN")
 	var ops = [
-		["calidad", "Graphics quality", ["Low", "Medium", "High"]],
-		["volumen", "Sound", ["Muted", "25 %", "50 %", "75 %", "100 %"]],
-		["asistencia", "Aim assist", []], ["vibracion", "Vibration", []],
-		["zurdo", "Left-handed mode", []], ["temblor", "Camera shake", []],
-		["mandos", "Control size", ["Small", "Medium", "Large"]],
-		["numeros", "Damage numbers", []], ["sangre", "Blood effects", []]]
+		["calidad", "Calidad gráfica", ["Baja", "Media", "Alta"]],
+		["volumen", "Sonido", ["Silencio", "25 %", "50 %", "75 %", "100 %"]],
+		["asistencia", "Ayuda al apuntar", []], ["vibracion", "Vibración", []],
+		["zurdo", "Modo zurdo", []], ["temblor", "Sacudida de cámara", []],
+		["mandos", "Tamaño de controles", ["Pequeño", "Mediano", "Grande"]],
+		["numeros", "Cifras de daño", []], ["sangre", "Efectos de sangre", []]]
 	var an = (r.size.x - 22) * 0.5
 	for i in range(ops.size()):
 		var opt = ops[i]
@@ -161,14 +161,14 @@ func opciones():
 		else:
 			texto(opt[2][v].to_upper(), x + an - 55, y + 34, 23, AMBAR, BOLD, 2, 116)
 			icono("flecha", Vector2(x + an - 29, y + 36), 18, GRIS)
-	texto("Settings are saved on this device.", r.position.x, r.end.y + 8, 20, GRIS, NORMAL, 0, r.size.x * 0.47)
+	texto("Los ajustes se guardan en este dispositivo.", r.position.x, r.end.y + 8, 20, GRIS, NORMAL, 0, r.size.x * 0.47)
 	texto("Godot 4.7.2   •   godotengine.org/license   •   Barlow Condensed", r.end.x, r.end.y + 8, 17, GRIS, NORMAL, 2, r.size.x * 0.51)
 
 func cifras():
-	var r = pagina_base("RECORDS", "DISTRICT ZERO   /   LOCAL HISTORY")
+	var r = pagina_base("RÉCORDS", "DISTRITO CERO   /   HISTORIAL LOCAL")
 	var reg = m.perfil.record
-	var datos = [["HIGH SCORE", C.miles(reg.puntos), "trofeo"], ["WAVE", str(reg.oleada), "mira"],
-		["SURVIVAL", C.reloj(reg.tiempo), "tiempo"], ["MOST KILLS", str(reg.bajas), "bajas"]]
+	var datos = [["MEJOR MARCA", C.miles(reg.puntos), "trofeo"], ["OLEADA", str(reg.oleada), "mira"],
+		["SUPERVIVENCIA", C.reloj(reg.tiempo), "tiempo"], ["MÁS BAJAS", str(reg.bajas), "bajas"]]
 	var gap = 14
 	var ancho = (r.size.x - 3 * gap) / 4.0
 	for i in range(4):
@@ -181,9 +181,9 @@ func cifras():
 		texto(datos[i][1], x + 20, y + 85, 53, BLANCO, BLACK, 0, ancho - 31)
 	var a = r.position.x
 	var b = r.position.y + 180
-	texto("CAREER", a, b, 29, BLANCO, BLACK)
-	texto("KILLS BY INFECTED TYPE", a + r.size.x * 0.47, b, 29, BLANCO, BLACK)
-	var filas = [["Runs played", str(reg.partidas)], ["Total kills", str(reg.total)], ["Most-used weapon", PERFIL.favorita(reg.tiros)], ["Bosses defeated", str(reg.tipos[8] + reg.tipos[9] + reg.tipos[10])]]
+	texto("TRAYECTORIA", a, b, 29, BLANCO, BLACK)
+	texto("BAJAS POR INFECTADO", a + r.size.x * 0.47, b, 29, BLANCO, BLACK)
+	var filas = [["Partidas jugadas", str(reg.partidas)], ["Bajas acumuladas", str(reg.total)], ["Arma más usada", PERFIL.favorita(reg.tiros)], ["Jefes eliminados", str(reg.tipos[8] + reg.tipos[9] + reg.tipos[10])]]
 	for i in range(4):
 		var y = b + 54 + i * 53
 		texto(filas[i][0], a, y, 24, GRIS)
@@ -200,33 +200,33 @@ func tabla_zombis(x: float, y: float, an: float, datos: Array, alto: float):
 		texto(C.miles(datos[i]), px + an * 0.47, py, 23, BLANCO, BOLD, 2, 78)
 
 func resultado():
-	var r = pagina_base("RUN OVER", "QUARANTINE ZONE   /   REPORT")
+	var r = pagina_base("FIN DE PARTIDA", "ZONA DE CUARENTENA   /   INFORME")
 
 	var x = r.position.x
 	var y = r.position.y
-	texto("NEW HIGH SCORE" if m.nuevo else "SCORE", x, y + 16, 23, AMBAR, BOLD)
+	texto("NUEVO RÉCORD" if m.nuevo else "PUNTUACIÓN", x, y + 16, 23, AMBAR, BOLD)
 	texto(C.miles(g.puntos), x, y + 83, 91, BLANCO, BLACK, 0, r.size.x * 0.37)
 	var a = r.size.x * 0.4
 	for i in range(3):
 		var xx = x + i * a / 3
 		var valor = [str(g.ronda), C.reloj(g.tiempo), str(g.bajas)][i]
-		texto(["WAVE", "TIME", "KILLS"][i], xx, y + 168, 19, GRIS, BOLD)
+		texto(["OLEADA", "TIEMPO", "BAJAS"][i], xx, y + 168, 19, GRIS, BOLD)
 		texto(valor, xx, y + 205, 35, BLANCO, BLACK)
 	linea(x, y + 249, x + a - 14, y + 249, LINEA)
-	texto("Most-used weapon", x, y + 284, 23, GRIS)
+	texto("Arma más usada", x, y + 284, 23, GRIS)
 	texto(PERFIL.favorita(g.tiros), x + a - 14, y + 284, 24, BLANCO, BOLD, 2, a * 0.51)
-	texto("Last hit", x, y + 323, 23, GRIS)
+	texto("Último impacto", x, y + 323, 23, GRIS)
 	texto(g.ultimo_dano, x + a - 14, y + 323, 24, ROJO, BOLD, 2, a * 0.5)
 	var sx = x + r.size.x * 0.46
-	texto("KILLS BY INFECTED TYPE", sx, y + 17, 28, BLANCO, BLACK)
+	texto("BAJAS POR INFECTADO", sx, y + 17, 28, BLANCO, BLACK)
 	tabla_zombis(sx, y + 76, r.size.x * 0.54, g.por_tipo, 48)
-	boton(Rect2(x, y + 390, a - 13, 74), "PLAY AGAIN", "jugar", 1, "jugar", 28)
-	boton(Rect2(sx, y + 390, r.size.x * 0.54, 74), "MAIN MENU", "inicio", 0, "atras", 25)
+	boton(Rect2(x, y + 390, a - 13, 74), "VOLVER A JUGAR", "jugar", 1, "jugar", 28)
+	boton(Rect2(sx, y + 390, r.size.x * 0.54, 74), "MENÚ PRINCIPAL", "inicio", 0, "atras", 25)
 
 func escoger():
 	var y = (h - 720) * 0.5
-	texto("WAVE %02d CLEARED   /   +%d PTS" % [g.ronda, g.ronda * 100], w * 0.5, y + 77, 24, AMBAR, BOLD, 1)
-	texto("CHOOSE AN UPGRADE", w * 0.5, y + 142, 65, BLANCO, BLACK, 1)
+	texto("OLEADA %02d SUPERADA   /   +%d PTS" % [g.ronda, g.ronda * 100], w * 0.5, y + 77, 24, AMBAR, BOLD, 1)
+	texto("ELIGE UNA MEJORA", w * 0.5, y + 142, 65, BLANCO, BLACK, 1)
 	var an = minf(338, (w - 2 * iz - 130) / 3.0)
 	for i in range(3):
 		var x = w * 0.5 + (i - 1) * (an + 24) - an * 0.5
@@ -252,30 +252,30 @@ func escoger():
 			texto(s.substr(sp + 1), c.x, y + 451, 22, GRIS, NORMAL, 1, an - 20)
 		else: texto(s, c.x, y + 433, 22, GRIS, NORMAL, 1, an - 20)
 		recorte(Rect2(x + 22, y + 489, an - 44, 54), NARANJA)
-		texto("SELECT", c.x, y + 515, 24, TINTA, BLACK, 1)
-	texto("The game is paused. Your upgrade lasts until the run ends.", w * 0.5, y + 638, 23, GRIS, NORMAL, 1)
+		texto("ELEGIR", c.x, y + 515, 24, TINTA, BLACK, 1)
+	texto("La partida está en pausa. La mejora dura hasta que mueras.", w * 0.5, y + 638, 23, GRIS, NORMAL, 1)
 
 func guia():
-	var r = pagina_base("FIELD GUIDE", "DISTRICT ZERO   /   SURVIVAL")
+	var r = pagina_base("GUÍA DE CAMPO", "DISTRITO CERO   /   SUPERVIVENCIA")
 	var a = r.size.x
 	var x = r.position.x
 	var y = r.position.y
 	var tab = (a - 30) / 4.0
 	for i in range(4):
-		boton(Rect2(x + i * (tab + 10), y, tab, 55), ["CONTROLS", "ARSENAL", "INFECTED", "SURVIVAL"][i], "pag" + str(i), 1 if m.pagina == i else 0, "", 23)
+		boton(Rect2(x + i * (tab + 10), y, tab, 55), ["CONTROLES", "ARSENAL", "INFECTADOS", "SUPERVIVENCIA"][i], "pag" + str(i), 1 if m.pagina == i else 0, "", 23)
 	y += 87
 	match m.pagina:
 		0:
 			var teclado = OS.get_name() != "Android"
 			var reglas = [
-				["caminar", "Move", "Drag the right stick." if ctrl.zurdo else "Drag the left stick.", "WASD or arrows"],
-				["mira", "Aim and fire", "Drag the left stick. Release to stop." if ctrl.zurdo else "Drag the right stick. Release to stop.", "Mouse / Left click"],
-				["esquiva", "Dodge", "Dodge in the direction you are moving.", "Space"],
-				["arma", "Pick up weapon", "Get close and tap the weapon name.", "E"],
-				["cambio", "Switch weapon", "Tap the double arrows to switch.", "Q / 1, 2, 3"],
-				["recarga", "Reload", "Tap the ammo counter or empty the magazine.", "R"],
-				["bomba", "Throw explosive", "Tap to throw or drag and release.", "G or right click"],
-				["flecha", "Switch explosive", "Use the arrow next to the grenade.", "F"]]
+				["caminar", "Movimiento", "Arrastra el mando derecho." if ctrl.zurdo else "Arrastra el mando izquierdo.", "WASD o flechas"],
+				["mira", "Apuntar y disparar", "Arrastra el izquierdo. Suelta para parar." if ctrl.zurdo else "Arrastra el derecho. Suelta para parar.", "Ratón y clic izquierdo"],
+				["esquiva", "Deslizamiento", "Esquiva en la dirección del movimiento.", "Espacio"],
+				["arma", "Recoger arma", "Acércate y pulsa el nombre del arma.", "E"],
+				["cambio", "Cambiar arma", "Pulsa las dos flechas para alternar.", "Q / 1, 2, 3"],
+				["recarga", "Recargar", "Toca el cargador o deja que se vacíe.", "R"],
+				["bomba", "Lanzar explosivo", "Toca para lanzar o arrastra y suelta.", "G o clic derecho"],
+				["flecha", "Cambiar explosivo", "Usa la flecha junto a la granada.", "F"]]
 			for i in range(8):
 				var z = reglas[i]
 				var xx = x + (i % 2) * (a * 0.5 + 14)
@@ -286,7 +286,7 @@ func guia():
 				if teclado: texto(z[3], xx + a * 0.5 - 32, yy + 12, 18, AMBAR, NORMAL, 2)
 				linea(xx, yy + 74, xx + a * 0.5 - 26, yy + 74, LINEA)
 		1:
-			var usos = ["Sidearm with unlimited reserve ammo", "Fast fire at close range", "Spread of nine pellets", "Balanced accuracy and power", "High-capacity magazine", "Penetrates up to three targets", "Sets multiple enemies on fire", "Area damage. Keep your distance"]
+			var usos = ["Respaldo con munición ilimitada", "Fuego rápido a corta distancia", "Dispersión de nueve perdigones", "Precisión y potencia equilibradas", "Cargador de gran capacidad", "Atraviesa hasta tres objetivos", "Incendia a varios enemigos", "Daño en área. Mantén distancia"]
 			for i in range(8):
 				var xx = x + (i % 2) * (a * 0.5 + 14)
 				var yy = y + (i / 2) * 97
@@ -307,12 +307,12 @@ func guia():
 				texto(C.RASGOS[i], xx + 47, yy + 30, 20, GRIS, NORMAL, 0, a * 0.5 - 76)
 		3:
 			var premisas = [
-				["tiempo", "Stay alive", "Earn 10 points per second in combat. The run ends when you die."],
-				["mira", "Chain kills", "Five kills give 1.5× points and ten give 2×. Keep kills within 3 seconds."],
-				["trofeo", "Clear waves", "Clear the wave for 100 points times the wave number, then rest for 8 seconds."],
-				["bajas", "Bosses and warnings", "A boss appears every five waves. Dodge charges and marked danger zones."],
-				["estrella", "Choose upgrades", "Choose an upgrade on waves 3 and 5 of each five-wave cycle."],
-				["caja", "Explore", "Walk over supplies to collect them. Pause and tap loot on the map to mark it."]]
+				["tiempo", "Aguanta", "Cada segundo en combate vale 10 puntos. Al morir acaba la partida."],
+				["mira", "Encadena bajas", "Cinco bajas seguidas multiplican por 1,5 y diez duplican. Tienes 3 s entre bajas."],
+				["trofeo", "Supera oleadas", "Acaba con todos. Sumas 100 puntos por el número de la oleada y descansas 8 s."],
+				["bajas", "Jefes y avisos", "Cada cinco oleadas aparece un jefe. Evita los círculos de peligro y las embestidas."],
+				["estrella", "Elige mejoras", "En las oleadas 3 y 5 de cada bloque de cinco consigues una ventaja temporal."],
+				["caja", "Explora", "Recoge recursos al pasar. Abre el mapa en pausa y toca el botín para marcarlo."]]
 			for i in range(premisas.size()):
 				var z = premisas[i]
 				var yy = y + 20 + i * 64
@@ -341,7 +341,7 @@ func marcar(p: Vector2):
 	queue_redraw()
 
 func mapa_tactico():
-	var r = pagina_base("TACTICAL MAP", "DISTRICT ZERO   /   WAVE %02d   /   PAUSED" % g.ronda)
+	var r = pagina_base("MAPA TÁCTICO", "DISTRITO CERO   /   OLEADA %02d   /   EN PAUSA" % g.ronda)
 	var lado = minf(r.size.y, r.size.x * 0.44)
 	area_mapa = Rect2(r.position, Vector2.ONE * lado)
 	click("marcar", area_mapa)
@@ -388,20 +388,20 @@ func mapa_tactico():
 		var p = centro + g.baliza.p * escala
 		draw_dashed_line(yo, p, Color(MAR, 0.94), 1.7, 6)
 		aro(p, 17 + sin(t * 5), MAR, 2.5)
-		var nombre = C.botin_nombre(g.baliza) if g.baliza.uid > 0 else "Waypoint"
+		var nombre = C.botin_nombre(g.baliza) if g.baliza.uid > 0 else "Punto de destino"
 		texto(nombre.to_upper(), x, y + 10, 26, MAR, BLACK, 0, ancho - 112)
 		texto("%d M" % roundi(g.pos.distance_to(g.baliza.p)), r.end.x, y + 10, 24, MAR, BOLD, 2)
 	else:
-		texto("TAP THE MAP TO SET A WAYPOINT", x, y + 10, 23, BLANCO, BOLD, 0, ancho)
-	var leyenda = [["arma", "Weapon", AMBAR], ["balas", "Ammo", MAR], ["vida", "Health", MENTA], ["bomba", "Explosive", NARANJA], ["bajas", "Enemy", ROJO]]
+		texto("TOCA EL MAPA PARA MARCAR UN DESTINO", x, y + 10, 23, BLANCO, BOLD, 0, ancho)
+	var leyenda = [["arma", "Arma", AMBAR], ["balas", "Munición", MAR], ["vida", "Salud", MENTA], ["bomba", "Explosivo", NARANJA], ["bajas", "Enemigo", ROJO]]
 	for j in range(leyenda.size()):
 		var it = leyenda[j]
 		var a = x + j * ancho * 0.2
 		icono(it[0], Vector2(a + 9, y + 52), 18, it[2])
 		texto(it[1], a + 25, y + 51, 19, GRIS, BOLD, 0, ancho * 0.2 - 30)
 	linea(x, y + 79, r.end.x, y + 79, LINEA)
-	texto("LOADOUT", x, y + 104, 26, BLANCO, BLACK)
-	texto("MAGAZINE    /    RESERVE", r.end.x, y + 105, 17, GRIS, BOLD, 2)
+	texto("EQUIPO", x, y + 104, 26, BLANCO, BLACK)
+	texto("CARGADOR    /    RESERVA", r.end.x, y + 105, 17, GRIS, BOLD, 2)
 	for j in range(3):
 		var id = g.armas[j]
 		var py = y + 149 + 46 * j
@@ -411,19 +411,19 @@ func mapa_tactico():
 			texto(C.ARMAS[id][0], x + 79, py, 22, col, BOLD, 0, ancho * 0.34)
 			var calibre = C.ARMAS[id][2]
 			var reserva = str(g.municion[calibre]) if id != 0 else "∞"
-			texto(C.MUNICION[calibre] if id != 0 else "Backup pistol", x + ancho * 0.54, py, 19, GRIS, NORMAL, 0, ancho * 0.25)
+			texto(C.MUNICION[calibre] if id != 0 else "Pistola de apoyo", x + ancho * 0.54, py, 19, GRIS, NORMAL, 0, ancho * 0.25)
 			texto(str(g.cartuchos[id]) + "   /   " + reserva, r.end.x, py, 23, col, BOLD, 2, ancho * 0.2)
 		else:
-			texto("Empty slot", x + 79, py, 21, GRIS)
+			texto("Ranura disponible", x + 79, py, 21, GRIS)
 		linea(x, py + 23, r.end.x, py + 23, LINEA)
 	for j in range(3):
 		var a = x + j * ancho / 3.0
 		var col = AMBAR if j == g.tipo_granada else GRIS
 		icono(["bomba", "fuego", "mina"][j], Vector2(a + 12, y + 296), 23, col)
 		texto(C.ARROJABLE[j] + "  × " + str(g.nadas[j]), a + 33, y + 295, 22, col, BOLD)
-	texto("UPGRADES", x, y + 351, 21, BLANCO, BOLD)
+	texto("MEJORAS", x, y + 351, 21, BLANCO, BOLD)
 	if g.mejoras.max() == 0:
-		texto("Your first upgrade comes after wave 3.", x + 103, y + 351, 20, GRIS, NORMAL, 0, ancho - 104)
+		texto("La primera se consigue tras la oleada 3.", x + 103, y + 351, 20, GRIS, NORMAL, 0, ancho - 104)
 	else:
 		for j in range(7):
 			var a = x + 110 + j * (ancho - 105) / 7.0
@@ -431,7 +431,7 @@ func mapa_tactico():
 			icono(["recarga", "balas", "caminar", "vida", "bomba", "trueno", "caja"][j], Vector2(a + 8, y + 351), 20, col)
 			texto(str(g.mejoras[j]), a + 25, y + 351, 20, col, BOLD)
 	if g.baliza != null:
-		boton(Rect2(x, y + 401, ancho * 0.45 - 8, 63), "CLEAR WAYPOINT", "borrar_senal", 0, "equis", 22)
-		boton(Rect2(x + ancho * 0.45 + 8, y + 401, ancho * 0.55 - 8, 63), "RESUME", "reanudar", 1, "jugar", 25)
+		boton(Rect2(x, y + 401, ancho * 0.45 - 8, 63), "QUITAR MARCA", "borrar_senal", 0, "equis", 22)
+		boton(Rect2(x + ancho * 0.45 + 8, y + 401, ancho * 0.55 - 8, 63), "CONTINUAR", "reanudar", 1, "jugar", 25)
 	else:
-		boton(Rect2(x, y + 401, ancho, 63), "RESUME", "reanudar", 1, "jugar", 25)
+		boton(Rect2(x, y + 401, ancho, 63), "CONTINUAR", "reanudar", 1, "jugar", 25)

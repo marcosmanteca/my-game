@@ -56,10 +56,10 @@ def main():
         if args.side_by_side:
             texto = archivo.read_text(encoding="utf-8")
             paquete = f'package/unique_name="{ID}"'
-            if texto.count(paquete) != 1 or texto.count('package/name="District Zero"') != 1:
+            if texto.count(paquete) != 1 or texto.count('package/name="Distrito Cero"') != 1:
                 raise RuntimeError("Check the application ID and name in the Android preset.")
             texto = texto.replace(paquete, f'package/unique_name="{ID}.test"')
-            texto = texto.replace('package/name="District Zero"', 'package/name="District Zero Test"')
+            texto = texto.replace('package/name="Distrito Cero"', 'package/name="Distrito Cero Pruebas"')
             archivo.write_text(texto, encoding="utf-8")
         apk = Path(carpeta) / "DistrictZero.apk"
         print("Importing assets from scratch...", flush=True)

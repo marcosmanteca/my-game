@@ -97,7 +97,7 @@ func iniciar():
 	mundo.actualizar(g, ui.size, 0.016, 0, perfil.ajustes.temblor, true)
 	abrir("juego" if activo else "pausa")
 	if perfil.record.partidas == 0:
-		g.informar("LEFT  •  FIRE      RIGHT  •  MOVE" if entrada.zurdo else "LEFT  •  MOVE      RIGHT  •  FIRE", 5)
+		g.informar("IZQUIERDA  •  DISPARAR      DERECHA  •  MOVER" if entrada.zurdo else "IZQUIERDA  •  MOVER      DERECHA  •  DISPARAR", 5)
 
 func _vibrar(ms: int):
 	if perfil.ajustes.vibracion and OS.get_name() == "Android": Input.vibrate_handheld(ms)

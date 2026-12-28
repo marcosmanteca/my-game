@@ -103,7 +103,7 @@ static func resolver(g, z: Dictionary):
 				if g.enemigos.size() >= C.TOPE_ACTIVOS or g.apoyos >= 12: break
 				crear(g, 1)
 				g.apoyos += 1
-			g.informar("SCREAMER  •  Reinforcements incoming", 1.5)
+			g.informar("GRITÓN  •  Llegan refuerzos", 1.5)
 			cd = 7.8
 		"crias":
 			for i in range(4):
