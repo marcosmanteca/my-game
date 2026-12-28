@@ -1,0 +1,104 @@
+{
+  "original": {
+    "archivo": "DistritoCero-arm64.apk",
+    "bytes": 40781127,
+    "sha256": "2e5ce951615504936be15132065eb4eddc8858a51d59e353b6d1a93f71a2ef27"
+  },
+  "nueva": {
+    "archivo": "DistritoCero-1.0.0-paralela-arm64.apk",
+    "bytes": 40781127,
+    "sha256": "081d92ceec67f79e77d84d3f834e3c1cc21a12507a53f3ba5210dc768ed11abc"
+  },
+  "apk_identica": false,
+  "total": {
+    "distintas": 5,
+    "identicas": 195
+  },
+  "grupos": {
+    "contenedor_android": {
+      "distintas": 2,
+      "identicas": 79
+    },
+    "firma_v1": {
+      "distintas": 3
+    },
+    "escenas_y_recursos": {
+      "identicas": 2
+    },
+    "otros_datos_godot": {
+      "identicas": 13
+    },
+    "audio": {
+      "identicas": 16
+    },
+    "texturas": {
+      "identicas": 17
+    },
+    "metadatos_de_importacion": {
+      "identicas": 50
+    },
+    "scripts_y_shaders": {
+      "identicas": 15
+    },
+    "motor_y_codigo_android": {
+      "identicas": 3
+    }
+  },
+  "diferencias": {
+    "AndroidManifest.xml": {
+      "estado": "distintas",
+      "original": {
+        "bytes": 7736,
+        "sha256": "823eefded34857891a9824aea6a2e14371780f4a7c0117db5983a2f731b7bb2b"
+      },
+      "nueva": {
+        "bytes": 7780,
+        "sha256": "0a96948cf6f04961c2018ca18b7d4a5425c35e2f0f5cb43b1b4f9e0266bae7dd"
+      }
+    },
+    "META-INF/DISTRITO.RSA": {
+      "estado": "distintas",
+      "original": {
+        "bytes": 1632,
+        "sha256": "f49856f91a33f1eb064018a60102ee989443e4d6edc2f02ba012b631ebe17028"
+      },
+      "nueva": {
+        "bytes": 1666,
+        "sha256": "80fa8839a1b1605f11382090eca43c9cf4f74718e92ac043eb076ca14ea3119d"
+      }
+    },
+    "META-INF/DISTRITO.SF": {
+      "estado": "distintas",
+      "original": {
+        "bytes": 22896,
+        "sha256": "165dd8ad96ecda1361c20fbdf667a9882b58037d14b484bb1984964c7b1b6284"
+      },
+      "nueva": {
+        "bytes": 22896,
+        "sha256": "6583dfe3ae2744dacecd81e537442f96eaf81380f94c584e5b69adfce7be8ba7"
+      }
+    },
+    "META-INF/MANIFEST.MF": {
+      "estado": "distintas",
+      "original": {
+        "bytes": 22769,
+        "sha256": "1ed6d038d6123af23e5ff01855a0eec1381a60c6a056b8393b2ff9f39005c7bc"
+      },
+      "nueva": {
+        "bytes": 22769,
+        "sha256": "fa95f486e661ce8f1eef60808a2eb50bb5ce1b5848780e92c4505c15ba4f1a07"
+      }
+    },
+    "resources.arsc": {
+      "estado": "distintas",
+      "original": {
+        "bytes": 39652,
+        "sha256": "18ff49fc4cfcaa6f57133ecbc280b2dcdffdf23687205166dfdde45e3761c65c"
+      },
+      "nueva": {
+        "bytes": 40240,
+        "sha256": "76c4af75cc9378bc28d8a338d1a02ffa94d7580eb013aa1f4b8c4660483aff8c"
+      }
+    }
+  }
+}

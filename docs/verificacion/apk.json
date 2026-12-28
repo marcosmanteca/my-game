@@ -1,0 +1,60 @@
+{
+  "original": {
+    "archivo": "DistritoCero-arm64.apk",
+    "bytes": 40781127,
+    "sha256": "2e5ce951615504936be15132065eb4eddc8858a51d59e353b6d1a93f71a2ef27"
+  },
+  "nueva": {
+    "archivo": "DistritoCero-1.0.0-arm64.apk",
+    "bytes": 40781127,
+    "sha256": "3dbf4cb9b22ae66f3773159cf5c11e050669372bc84768c2f9491768cae5e34a"
+  },
+  "apk_identica": false,
+  "total": {
+    "identicas": 199,
+    "distintas": 1
+  },
+  "grupos": {
+    "contenedor_android": {
+      "identicas": 81
+    },
+    "firma_v1": {
+      "distintas": 1,
+      "identicas": 2
+    },
+    "escenas_y_recursos": {
+      "identicas": 2
+    },
+    "otros_datos_godot": {
+      "identicas": 13
+    },
+    "audio": {
+      "identicas": 16
+    },
+    "texturas": {
+      "identicas": 17
+    },
+    "metadatos_de_importacion": {
+      "identicas": 50
+    },
+    "scripts_y_shaders": {
+      "identicas": 15
+    },
+    "motor_y_codigo_android": {
+      "identicas": 3
+    }
+  },
+  "diferencias": {
+    "META-INF/DISTRITO.RSA": {
+      "estado": "distintas",
+      "original": {
+        "bytes": 1632,
+        "sha256": "f49856f91a33f1eb064018a60102ee989443e4d6edc2f02ba012b631ebe17028"
+      },
+      "nueva": {
+        "bytes": 1666,
+        "sha256": "f266592a724fd284a51292111a9e17d9144a296d706102db449b6263221ce1fe"
+      }
+    }
+  }
+}

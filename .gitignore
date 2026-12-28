@@ -1,0 +1,36 @@
+# Godot y otros editores
+.godot/
+.import/
+.export/
+android/build/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.log
+
+# Datos locales y claves de firma
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+export_credentials.cfg
+local.properties
+google-services.json
+
+# Solo se distribuyen las dos compilaciones de referencia
+*.apk
+*.idsig
+*.aab
+*.pck
+*.zip
+/build/*
+!/build/.gdignore
+!/build/DistritoCero-1.0.0-arm64.apk
+!/build/DistritoCero-1.0.0-paralela-arm64.apk

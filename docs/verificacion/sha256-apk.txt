@@ -1,0 +1,2 @@
+3dbf4cb9b22ae66f3773159cf5c11e050669372bc84768c2f9491768cae5e34a  build/DistritoCero-1.0.0-arm64.apk
+081d92ceec67f79e77d84d3f834e3c1cc21a12507a53f3ba5210dc768ed11abc  build/DistritoCero-1.0.0-paralela-arm64.apk

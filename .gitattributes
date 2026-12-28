@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.glb binary
+*.webp binary
+*.png binary
+*.ogg binary
+*.ttf binary
+*.wav binary
+*.apk binary
+assets/fonts/OFL.txt -text
+avisos/Godot.txt -text
