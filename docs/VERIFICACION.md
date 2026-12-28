@@ -53,6 +53,12 @@ Se ensayaron cuatro variantes en el mismo equipo y con la misma versión de Godo
 
 Otras capturas de la serie muestran el [menú](imagenes/inicio.png), el [combate](imagenes/combate.png), el [mapa táctico](imagenes/mapa.png) y el [modo zurdo](imagenes/zurdo.png). La prueba de escritorio verifica la implementación del juego y las imágenes bajo condiciones reproducibles. La capa de Android, los toques físicos, la vibración y la calidad percibida del sonido requieren pruebas específicas.
 
+## Prueba en Android
+
+Se confirmó la instalación de la APK original en un emulador Android 8.1 ARM64 y el inicio de su motor Godot 4.7.2. El controlador SwiftShader de esa instancia rechazó shaders del motor por su límite de uniformes de fragmento. La prueba con Mesa detectó el gestor de paquetes de Android, pero los bloqueos del sistema durante el arranque y la instalación impidieron completar la comparación de una partida dentro del emulador.
+
+Las dos APK entregadas se exportaron con la plantilla de publicación de Android. Se comprobaron su firma, alineación, manifiesto, bibliotecas y contenido. Las pruebas de lógica e interfaz se completaron en Godot de escritorio, incluidas las pruebas de lógica desde el ZIP extraído. Queda por confirmar en un teléfono ARM64 la instalación, una partida y los efectos propios del dispositivo como la vibración.
+
 ## Edición y compilación
 
 - Se importaron los recursos partiendo de una carpeta sin `.godot`. El paquete generado contenía los mismos 109 archivos en el mismo orden que el original, sin recursos adicionales de pruebas o documentación.
