@@ -1,0 +1,175 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "targets": {
+    "editable": {
+      "logic": {
+        "checks": 245,
+        "failures": [],
+        "simulations": [
+          {
+            "health": 81,
+            "kills": 24,
+            "score": 1210,
+            "seed": 17,
+            "sha256": "3ea00530337167f85499fd53e5f694edf50cd60b9805ec1393ad9edce975d9b2",
+            "steps": 3600,
+            "wave": 2
+          },
+          {
+            "health": 100,
+            "kills": 26,
+            "score": 1240,
+            "seed": 103,
+            "sha256": "de5e2d1d2a567934ee4540b04b6a14946744052fa4d744e48da1ece8b2eade60",
+            "steps": 3600,
+            "wave": 2
+          },
+          {
+            "health": 81,
+            "kills": 28,
+            "score": 1240,
+            "seed": 2026,
+            "sha256": "97ab67bce461c28b7537db510cf65b3a48605b3bca52e23cd27c23ba6fa8c47c",
+            "steps": 3600,
+            "wave": 2
+          }
+        ]
+      },
+      "interface": {
+        "checks": 97,
+        "failures": [],
+        "screens": [
+          "01-menu",
+          "02-settings",
+          "03-guide",
+          "04-guide-1",
+          "05-guide-2",
+          "06-guide-3",
+          "07-records",
+          "08-combat",
+          "09-map",
+          "10-pause",
+          "11-confirm",
+          "12-upgrades",
+          "13-results",
+          "14-quit",
+          "15-wave-05",
+          "16-wave-10",
+          "17-wave-15",
+          "18-wave-06",
+          "19-wave-09",
+          "20-wave-12",
+          "21-left-handed-grenade"
+        ],
+        "sha256_png": {
+          "01-menu": "e76315e4e71a3d1f985ca7b83c24b537a57e6e13eea4d90eb2b95548185e2f35",
+          "02-settings": "8ac9786abf7bf14aad03cecd8d658fb2e5876df001093151a5e1b5e23e0891f9",
+          "03-guide": "c3d8549310425c2714336e92a4281c7279cc9b36c703f5e06dd796d170dbf620",
+          "04-guide-1": "5f893e53a829c973bd10202a33a797b4b521daafee733bb38418b04508c635a8",
+          "05-guide-2": "a6777defc2ba9697e65c5db70a434c8b2cba21caa2c890ae4232bd0d9cb3e06f",
+          "06-guide-3": "4ae28a93fa2e4b3f55d97b2d1fdf57a0d64e735dbd87f1c9363a7c4054aa55c2",
+          "07-records": "4e47cdb37d35538667a51caa888b7eb4ab8785cc657025c365fe05457b91fbd0",
+          "08-combat": "935b6a953a13f1e1dcdf1e4e4cf72549f58551ed410deec2ecbe10434f588379",
+          "09-map": "3aa8eee084ab4b2471d4812e8f13a6a162156b188320f80c76eb7107bd3811bc",
+          "10-pause": "e71d1ab86590a91a2fb0c124ac0953f7ff31dfd6fb867304e58138703fb7fa26",
+          "11-confirm": "3177c92eb749eb52b4b584f8f6922f03c9ddb3594ac599660cf3b32f5d5de6db",
+          "12-upgrades": "ed843e6a75a867d64c6c67cd5e7f03291229f230286fcb70a8a901ca2c7217b1",
+          "13-results": "bf357ff593912929779767f76284c7a8ccee504f128ec59a63e4fbc738e0593b",
+          "14-quit": "f7f0b89833f0663edcb972e4857502804d2a987e94ae1ab2b10e6769ee97a0b5",
+          "15-wave-05": "cc3e18ea3eca5ccc492820419edd623a1333063c5d591a8e3072913e88bae830",
+          "16-wave-10": "146d93bc60b6f405b1fa6ba76918dd7f347e82ecca84a0f0ed2214f2c9a2acec",
+          "17-wave-15": "0965c3e97e1acec28415bb57841d0e0762a2377360e95774b3df6781a089ceb2",
+          "18-wave-06": "e8278550501070e30d2d20397db2ab64a20af6375d4842b1f32a0167084b4e28",
+          "19-wave-09": "30676b3321b8d5777ff38ea56884d3e16411679b8bb51a03827a14f5b0cbb1e7",
+          "20-wave-12": "5d9bc11db5393f909856bde30198a078745770d718e2c78ede97323f710c36d0",
+          "21-left-handed-grenade": "cb54945102b62f8e8aec45e089f12b986559400852f7118277f4b6cb73616448"
+        }
+      }
+    },
+    "apk": {
+      "logic": {
+        "checks": 245,
+        "failures": [],
+        "simulations": [
+          {
+            "health": 81,
+            "kills": 24,
+            "score": 1210,
+            "seed": 17,
+            "sha256": "3ea00530337167f85499fd53e5f694edf50cd60b9805ec1393ad9edce975d9b2",
+            "steps": 3600,
+            "wave": 2
+          },
+          {
+            "health": 100,
+            "kills": 26,
+            "score": 1240,
+            "seed": 103,
+            "sha256": "de5e2d1d2a567934ee4540b04b6a14946744052fa4d744e48da1ece8b2eade60",
+            "steps": 3600,
+            "wave": 2
+          },
+          {
+            "health": 81,
+            "kills": 28,
+            "score": 1240,
+            "seed": 2026,
+            "sha256": "97ab67bce461c28b7537db510cf65b3a48605b3bca52e23cd27c23ba6fa8c47c",
+            "steps": 3600,
+            "wave": 2
+          }
+        ]
+      },
+      "interface": {
+        "checks": 97,
+        "failures": [],
+        "screens": [
+          "01-menu",
+          "02-settings",
+          "03-guide",
+          "04-guide-1",
+          "05-guide-2",
+          "06-guide-3",
+          "07-records",
+          "08-combat",
+          "09-map",
+          "10-pause",
+          "11-confirm",
+          "12-upgrades",
+          "13-results",
+          "14-quit",
+          "15-wave-05",
+          "16-wave-10",
+          "17-wave-15",
+          "18-wave-06",
+          "19-wave-09",
+          "20-wave-12",
+          "21-left-handed-grenade"
+        ],
+        "sha256_png": {
+          "01-menu": "e76315e4e71a3d1f985ca7b83c24b537a57e6e13eea4d90eb2b95548185e2f35",
+          "02-settings": "8ac9786abf7bf14aad03cecd8d658fb2e5876df001093151a5e1b5e23e0891f9",
+          "03-guide": "c3d8549310425c2714336e92a4281c7279cc9b36c703f5e06dd796d170dbf620",
+          "04-guide-1": "5f893e53a829c973bd10202a33a797b4b521daafee733bb38418b04508c635a8",
+          "05-guide-2": "a6777defc2ba9697e65c5db70a434c8b2cba21caa2c890ae4232bd0d9cb3e06f",
+          "06-guide-3": "4ae28a93fa2e4b3f55d97b2d1fdf57a0d64e735dbd87f1c9363a7c4054aa55c2",
+          "07-records": "4e47cdb37d35538667a51caa888b7eb4ab8785cc657025c365fe05457b91fbd0",
+          "08-combat": "935b6a953a13f1e1dcdf1e4e4cf72549f58551ed410deec2ecbe10434f588379",
+          "09-map": "3aa8eee084ab4b2471d4812e8f13a6a162156b188320f80c76eb7107bd3811bc",
+          "10-pause": "e71d1ab86590a91a2fb0c124ac0953f7ff31dfd6fb867304e58138703fb7fa26",
+          "11-confirm": "3177c92eb749eb52b4b584f8f6922f03c9ddb3594ac599660cf3b32f5d5de6db",
+          "12-upgrades": "ed843e6a75a867d64c6c67cd5e7f03291229f230286fcb70a8a901ca2c7217b1",
+          "13-results": "bf357ff593912929779767f76284c7a8ccee504f128ec59a63e4fbc738e0593b",
+          "14-quit": "f7f0b89833f0663edcb972e4857502804d2a987e94ae1ab2b10e6769ee97a0b5",
+          "15-wave-05": "cc3e18ea3eca5ccc492820419edd623a1333063c5d591a8e3072913e88bae830",
+          "16-wave-10": "146d93bc60b6f405b1fa6ba76918dd7f347e82ecca84a0f0ed2214f2c9a2acec",
+          "17-wave-15": "0965c3e97e1acec28415bb57841d0e0762a2377360e95774b3df6781a089ceb2",
+          "18-wave-06": "e8278550501070e30d2d20397db2ab64a20af6375d4842b1f32a0167084b4e28",
+          "19-wave-09": "30676b3321b8d5777ff38ea56884d3e16411679b8bb51a03827a14f5b0cbb1e7",
+          "20-wave-12": "5d9bc11db5393f909856bde30198a078745770d718e2c78ede97323f710c36d0",
+          "21-left-handed-grenade": "cb54945102b62f8e8aec45e089f12b986559400852f7118277f4b6cb73616448"
+        }
+      }
+    }
+  }
+}

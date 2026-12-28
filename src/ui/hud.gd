@@ -1,4 +1,4 @@
-extends "res://src/ui/efectos.gd"
+extends "res://src/ui/effects.gd"
 
 func hud():
 	efectos()
@@ -26,8 +26,8 @@ func salud():
 	caja(x + 91, y + 49, ancho * g.escudo / 100.0, 7, MAR)
 	if g.combo >= 3 and g.en_combo > 0:
 		recorte(Rect2(x, y + 83, 183, 43), CRISTAL)
-		texto("%d EN RACHA" % g.combo, x + 13, y + 103, 21, BLANCO, BOLD)
-		texto("×" + str(g.multiplicador()).replace(".0", "").replace(".", ","), x + 169, y + 103, 25, AMBAR, BLACK, 2)
+		texto("%d KILL STREAK" % g.combo, x + 13, y + 103, 21, BLANCO, BOLD)
+		texto("×" + str(g.multiplicador()).replace(".0", ""), x + 169, y + 103, 25, AMBAR, BLACK, 2)
 		caja(x, y + 123, 183 * g.en_combo / 3, 3, NARANJA)
 	if g.fase == "respiro": radar(Vector2(x + 67, y + 166))
 
@@ -43,18 +43,18 @@ func radar(p: Vector2):
 	aro(p + g.pos * u, 7, BLANCO, 1.3)
 	if g.baliza != null: aro(p + g.baliza.p * u, 5, MAR, 1.8)
 	caja(p.x - a * 0.5, p.y + a * 0.5, a, 25, CRISTAL)
-	texto("ABRIR MAPA", p.x, p.y + a * 0.5 + 11, 16, BLANCO, BOLD, 1)
+	texto("OPEN MAP", p.x, p.y + a * 0.5 + 11, 16, BLANCO, BOLD, 1)
 	click("mapa", Rect2(p - Vector2.ONE * a * 0.5, Vector2(a, a + 25)))
 
 func oleada():
 	var x = w * 0.5
 	var y = arriba + 18
 	recorte(Rect2(x - 134, y, 268, 67), CRISTAL, Color(1, 1, 1, 0.17), 11)
-	var tit = "OLEADA %02d" % g.ronda
+	var tit = "WAVE %02d" % g.ronda
 	var color = NARANJA
 	var tiempo = C.reloj(g.tiempo)
 	if g.fase == "respiro":
-		tit = "DESCANSO"
+		tit = "INTERMISSION"
 		tiempo = "00:%02d" % ceili(g.pausa)
 		color = MENTA
 	texto(tit, x - 117, y + 28, 28, BLANCO, BLACK)
@@ -70,7 +70,7 @@ func oleada():
 		caja(x - 174, y + 108, 348, 6, LINEA)
 		caja(x - 174, y + 108, 348 * clampf(float(z.hp) / z.max_hp, 0, 1), 6, ROJO)
 	elif g.evento > 0 or g.salieron >= C.cupo(g.ronda) and g.fase == "accion":
-		var titulo = C.EVENTOS[g.evento].to_upper() if g.evento != 0 else "%d RESTANTES" % g.enemigos.size()
+		var titulo = C.EVENTOS[g.evento].to_upper() if g.evento != 0 else "%d LEFT" % g.enemigos.size()
 		recorte(Rect2(x - 89, y + 76, 178, 35), CRISTAL)
 		texto(titulo, x, y + 92, 20, AMBAR, BOLD, 1)
 
@@ -85,7 +85,7 @@ func marcador_puntos():
 	icono("trofeo", Vector2(x - 246, y + 23), 21, AMBAR)
 	texto(C.miles(g.puntos), x - 94, y + 21, 28, BLANCO, BLACK, 2, 132)
 	icono("bajas", Vector2(x - 246, y + 53), 20, GRIS)
-	texto(str(g.bajas) + " BAJAS", x - 94, y + 51, 21, GRIS, BOLD, 2, 135)
+	texto(str(g.bajas) + (" KILL" if g.bajas == 1 else " KILLS"), x - 94, y + 51, 21, GRIS, BOLD, 2, 135)
 
 func boton_redondo(p: Vector2, r: float, ico: String, id: String, col: Color = BLANCO):
 	var activo = ctrl.dedos.values().has(id)
@@ -138,8 +138,8 @@ func mando():
 		recorte(r, Color(0.105, 0.092, 0.057, 0.96), AMBAR, 9)
 		click("recoge", r)
 		icono("arma", p - Vector2(80, 0), 35, AMBAR)
-		var s = "RECOGER" if -1 in g.armas else "CAMBIAR POR"
-		if id in g.armas: s = "SUMAR MUNICIÓN"
+		var s = "PICK UP" if -1 in g.armas else "SWAP FOR"
+		if id in g.armas: s = "ADD AMMO"
 		texto(s, p.x - 52, p.y - 14, 16, AMBAR, BOLD)
 		texto(C.ARMAS[id][0].to_upper(), p.x - 52, p.y + 9, 23, BLANCO, BOLD, 0, 153)
 
@@ -158,7 +158,7 @@ func arma_actual():
 	texto("/  " + reserva, p.x + 12, p.y - 5, 24, GRIS, BOLD)
 	icono("recarga", p + Vector2(128, -5), 32, AMBAR if g.recarga > 0 else BLANCO)
 	if g.recarga > 0:
-		texto("RECARGANDO", p.x - 146, p.y + 21, 16, AMBAR, BOLD)
+		texto("RELOADING", p.x - 146, p.y + 21, 16, AMBAR, BOLD)
 		caja(p.x - 36, p.y + 19, 168, 4, LINEA)
 		caja(p.x - 36, p.y + 19, 168 * (1 - g.recarga / g.recarga_total), 4, NARANJA)
 	else:

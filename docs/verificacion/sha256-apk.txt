@@ -1,1 +1,0 @@
-3dbf4cb9b22ae66f3773159cf5c11e050669372bc84768c2f9491768cae5e34a  build/DistritoCero-1.0.0-arm64.apk

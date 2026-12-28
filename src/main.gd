@@ -1,11 +1,11 @@
 extends Node
-const G = preload("res://src/game/partida.gd")
-const C = preload("res://src/game/catalogo.gd")
-const Escena = preload("res://src/city/escena.gd")
-const Interfaz = preload("res://src/ui/interfaz.gd")
-const Perfil = preload("res://src/game/perfil.gd")
-const Sonido = preload("res://src/game/sonido.gd")
-const Mandos = preload("res://src/ui/mandos.gd")
+const G = preload("res://src/game/run.gd")
+const C = preload("res://src/game/catalog.gd")
+const Escena = preload("res://src/city/scene.gd")
+const Interfaz = preload("res://src/ui/interface.gd")
+const Perfil = preload("res://src/game/profile.gd")
+const Sonido = preload("res://src/game/audio.gd")
+const Mandos = preload("res://src/ui/controls.gd")
 var g
 var mapa
 var ui
@@ -97,7 +97,7 @@ func iniciar():
 	mundo.actualizar(g, ui.size, 0.016, 0, perfil.ajustes.temblor, true)
 	abrir("juego" if activo else "pausa")
 	if perfil.record.partidas == 0:
-		g.informar("IZQUIERDA  •  DISPARAR      DERECHA  •  MOVER" if entrada.zurdo else "IZQUIERDA  •  MOVER      DERECHA  •  DISPARAR", 5)
+		g.informar("LEFT  •  FIRE      RIGHT  •  MOVE" if entrada.zurdo else "LEFT  •  MOVE      RIGHT  •  FIRE", 5)
 
 func _vibrar(ms: int):
 	if perfil.ajustes.vibracion and OS.get_name() == "Android": Input.vibrate_handheld(ms)
