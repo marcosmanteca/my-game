@@ -1,24 +1,24 @@
 # AGENTS.md · Distrito Cero
 
-## Proyecto
+## Project
 
-Distrito Cero 1.0.0 es un juego de supervivencia sin conexión, con cámara cenital, oleadas de infectados y mandos táctiles de doble palanca. Se recuperó con GDRE Tools y se edita con Godot 4.7.2 estable, GDScript y GL Compatibility.
+Distrito Cero 1.0.0 is an offline survival game with a top-down camera, waves of infected enemies, and twin-stick touch controls. It uses Godot 4.7.2 stable, GDScript, and the GL Compatibility renderer.
 
-## Dónde trabajar
+## Where to work
 
-- `project.godot` y `main.tscn` abren el proyecto. `src/main.gd` monta los menús, los mandos y la ciudad en ejecución.
-- `src/game/` gestiona oleadas, combate, botín y perfiles. `src/ui/` contiene HUD, menús y entrada. `src/city/` renderiza la ciudad.
-- El mapa que usa el juego es `assets/world/map.json`. Para editarlo visualmente usa `taller/Ciudad.tscn` y `tools/ciudad.gd`. Revisa el JSON generado antes de aplicarlo.
-- Conserva UID, ajustes de importación y licencias. Mantén fuera de Git la caché, las claves de firma y los binarios de prueba.
+- Open `project.godot` in Godot and press F5. The entry scene is `main.tscn`. Its script, `src/main.gd`, sets up the menus, controls, and city at runtime.
+- `src/game/` handles waves, combat, loot, and player profiles. `src/ui/` contains the HUD, menus, and input. `src/city/` renders the city.
+- The game reads `assets/world/map.json`. To edit the map visually, use `taller/Ciudad.tscn` and `tools/ciudad.gd`. Review the generated JSON before applying it.
+- Preserve resource UIDs, import settings, and licenses. Keep editor caches, signing keys, and test builds out of Git.
 
-## Verificar y compilar
+## Test and build
 
-Desde la raíz, ejecuta `godot --headless --path . --import` y abre el juego con F5 en el editor. Ejecuta `python3 tools/verificar.py` para las pruebas de lógica y añade `--visual` si hay pantalla. Para compilar localmente usa `python3 tools/compilar.py build/mi-prueba.apk --debug --paralela`. La compilación de publicación utiliza el preset Android y configuración de firma externa. Consulta [README.md](README.md) para el SDK y los comandos completos.
+From the repository root, run `godot --headless --path . --import` to import assets and `python3 tools/verificar.py` to run the logic tests. Add `--visual` when testing with a graphical display.
 
-## Descarga del juego
+For a local Android test build, run `python3 tools/compilar.py build/local-test.apk --debug --paralela`. Release builds use the Android export preset and external signing credentials. See [README.md](README.md) for SDK setup and build commands. Before publishing, test installation, startup, touch controls, and save data on a physical ARM64 device.
 
-El único archivo para jugadores en la rama principal es `build/DistritoCero-1.0.0-arm64.apk`. Para una ficha de descarga, muestra **Distrito Cero 1.0.0**, **Android ARM64**, **40,8 MB**, **Android 7.0 o posterior** y un botón para ese APK. El repositorio es privado y GitHub requiere acceso. Para distribuirlo a personas sin acceso, acuerda primero dónde alojar la APK.
+## Game download
 
-El paquete es `com.distritocero.supervivencia`. Esta compilación tiene una firma de prueba distinta de la original y Android exige la misma firma para conservar datos en una actualización. No recomiendes desinstalar el original como parte de la descarga. Al reemplazar la APK publicada, comprueba el identificador, la versión, la firma y la suma SHA-256. Actualiza el README y `docs/verificacion/sha256-apk.txt` en el mismo cambio.
+The player download on `main` is `build/DistritoCero-1.0.0-arm64.apk`. On the download page, show **Distrito Cero 1.0.0**, **Android ARM64**, **40.8 MB**, and **Android 7.0 or later**, with one button linking to the APK. This repository is private. Use an approved download host if players need access without a GitHub invitation.
 
-La recuperación superó 342 comprobaciones por variante en Godot. Los fallos del emulador impidieron completar una partida en Android. Usa [el informe](docs/VERIFICACION.md) para distinguir la evidencia histórica de las pruebas de una versión nueva.
+The Android application ID is `com.distritocero.supervivencia`. Android requires a matching signature for in-place updates. Before replacing the download, verify the application ID, version, signature, and SHA-256 checksum. Update the download details in `README.md` and the checksum in `docs/verificacion/sha256-apk.txt` in the same commit.
